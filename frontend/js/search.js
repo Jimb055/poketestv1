@@ -45,11 +45,24 @@ function showPokemon(pokemon) {
     };
 
     try {
-      await fetch('http://localhost:3000/api/selecciones', {
+      const response = await fetch('http://localhost:1337/api/selecciones', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(selection)
+        body: JSON.stringify({
+          data: {
+            usuario: username,
+            pokemon: pokemon.name
+          }
+        })
       });
+
+      if (!response.ok) {
+        throw new Error('Error en la respuesta del servidor');
+      }
+
+      const result = await response.json();
+      console.log('Respuesta del backend:', result);
+
       alert(`¡${pokemon.name} guardado en la base de datos!`);
     } catch (error) {
       alert('Error al guardar la selección.');

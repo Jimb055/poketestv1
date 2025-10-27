@@ -1,0 +1,46 @@
+# Node
+node_modules/
+.env
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+.build/
+dist/
+build/
+.tmp/
+.cache/
+
+# Strapi admin panel build
+public/admin/
+
+# Database files (si usas SQLite u otra local)
+*.db
+*.sqlite
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Optional: Strapi uploads (dependiendo de si quieres versionarlas)
+uploads/
